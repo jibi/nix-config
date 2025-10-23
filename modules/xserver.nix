@@ -35,7 +35,10 @@
       gdm.enable = true;
       sessionPackages = [ pkgs.mangowc ];
 
-      autoLogin.enable = false;
+      autoLogin = {
+        enable = true;
+        user = "jibi";
+      };
     };
   };
 

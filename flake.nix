@@ -15,7 +15,14 @@
   };
 
   outputs =
-    { self, nixpkgs, home-manager, claude-code, nix-secrets, ... }:
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      claude-code,
+      nix-secrets,
+      ...
+    }:
     {
       nixosConfigurations.nixos-xps = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -37,7 +44,6 @@
           ./modules/home.nix
 
           nix-secrets.nixosModules.xps
-
         ];
       };
     };

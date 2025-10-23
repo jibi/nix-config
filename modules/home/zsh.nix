@@ -10,8 +10,6 @@
     };
     shellAliases = {
       vim = "nvim";
-      pbcopy = "xclip -selection clipboard";
-      systemctl = "sudo systemctl";
     };
     sessionVariables = {
       EDITOR = "nvim";

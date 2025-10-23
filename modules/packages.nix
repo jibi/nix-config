@@ -104,7 +104,6 @@
     };
 
     gnupg.agent.enable = true;
-    # Lolol
     nix-ld.enable = true;
     virt-manager.enable = true;
   };
