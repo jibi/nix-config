@@ -87,7 +87,7 @@
   users.users.jibi = {
     isNormalUser = true;
     description = "Gilberto Bertin";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "video" "networkmanager" "wheel" ];
     shell = pkgs.zsh;
 
     packages = with pkgs; [
@@ -143,6 +143,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     acpi
+    brightnessctl
     curl
     neovim
     zsh
