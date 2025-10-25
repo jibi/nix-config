@@ -12,26 +12,30 @@
   ];
 
   users.users.jibi.packages = with pkgs; [
+    adwaita-icon-theme
     alacritty
+    discord
     eog
     evince
     firefox
     gedit
     git
+    google-chrome
     hsetroot
     lua5_1
     luarocks
     networkmanagerapplet
+    pass
+    psmisc
     pavucontrol
     pkgs.nodejs
+    redshift
     unzip
     vlc
     xbindkeys
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
-
-    adwaita-icon-theme
   ];
 
   programs.zsh = {
