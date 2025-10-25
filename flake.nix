@@ -25,8 +25,11 @@
           ./configuration.nix
 
           ./modules/packages.nix
-          ./modules/user-jibi.nix
+          ./modules/xserver.nix
           ./modules/bluetooth.nix
+
+          ./modules/user-jibi.nix
+
           (import ./modules/rust.nix { inherit pkgs unstable; })
         ];
       };

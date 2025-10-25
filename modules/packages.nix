@@ -1,11 +1,8 @@
 { pkgs, ... }:
 
 {
-  # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
     acpi
     brightnessctl
@@ -33,13 +30,13 @@
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
+
+    adwaita-icon-theme
   ];
 
   programs.zsh = {
     enable = true;
     enableBashCompletion = true;
-    #autosuggestions.enable = true;
-    #syntaxHighlighting.enable = true;
   };
 
   # Lolol
