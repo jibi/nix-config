@@ -109,6 +109,7 @@
       lua5_1
       luarocks
       gedit
+      pkgs.nodejs
     ];
   };
 
