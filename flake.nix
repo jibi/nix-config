@@ -21,7 +21,12 @@
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
+          ./hardware-configuration.nix
           ./configuration.nix
+
+          ./modules/packages.nix
+          ./modules/user-jibi.nix
+          ./modules/bluetooth.nix
           (import ./modules/rust.nix { inherit pkgs unstable; })
         ];
       };

@@ -8,11 +8,6 @@
   # enable flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
-
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -83,36 +78,6 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.jibi = {
-    isNormalUser = true;
-    description = "Gilberto Bertin";
-    extraGroups = [ "video" "networkmanager" "wheel" ];
-    shell = pkgs.zsh;
-
-    packages = with pkgs; [
-      alacritty
-      networkmanagerapplet
-
-      hsetroot
-      xorg.xmodmap
-      xbindkeys
-      xsecurelock
-
-      git
-      eog
-      evince
-      vlc
-      unzip
-      xorg.xrandr
-
-      lua5_1
-      luarocks
-      gedit
-      pkgs.nodejs
-    ];
-  };
-
   # Enable automatic login for the user.
   services.displayManager.autoLogin.enable = true;
   services.displayManager.autoLogin.user = "jibi";
@@ -120,36 +85,6 @@
   # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
-
-  # Install firefox.
-  programs.firefox.enable = true;
-
-  # Install zsh
-  programs.zsh = {
-    enable = true;
-    enableBashCompletion = true;
-    #autosuggestions.enable = true;
-    #syntaxHighlighting.enable = true;
-  };
-
-  # Lolol
-  programs.nix-ld = {
-    enable = true;
-  };
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-    pavucontrol
-    acpi
-    brightnessctl
-    curl
-    neovim
-    zsh
-  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -177,29 +112,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "25.05"; # Did you read the comment?
-
-  hardware.bluetooth = {
-  enable = true;
-  powerOnBoot = true;
-  settings = {
-    General = {
-      # Shows battery charge of connected devices on supported
-      # Bluetooth adapters. Defaults to 'false'.
-      Experimental = true;
-      # When enabled other devices can connect faster to us, however
-      # the tradeoff is increased power consumption. Defaults to
-      # 'false'.
-      FastConnectable = true;
-    };
-    Policy = {
-      # Enable all controllers when they are found. This includes
-      # adapters present on start as well as adapters that are plugged
-      # in later on. Defaults to 'true'.
-      AutoEnable = true;
-    };
-  };
-};
-
-services.blueman.enable = true;
-
 }
