@@ -29,6 +29,7 @@
     psmisc
     pavucontrol
     pkgs.nodejs
+    rage
     redshift
     unzip
     vlc
