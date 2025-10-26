@@ -30,6 +30,8 @@
 
           ./modules/user-jibi.nix
 
+          ./modules/yubikey.nix
+
           (import ./modules/rust.nix { inherit pkgs unstable; })
         ];
       };
