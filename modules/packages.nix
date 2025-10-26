@@ -37,6 +37,14 @@
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
+
+    gnumake
+    autoconf
+    automake
+    libtool
+    cmake
+    gdb
+    linuxHeaders
   ];
 
   programs.zsh = {
