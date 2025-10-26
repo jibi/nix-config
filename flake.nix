@@ -26,6 +26,7 @@
 
           ./modules/packages.nix
           ./modules/xserver.nix
+          ./modules/fonts.nix
           ./modules/bluetooth.nix
 
           ./modules/user-jibi.nix
