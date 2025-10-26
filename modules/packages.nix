@@ -37,6 +37,7 @@
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
+    libreoffice
 
     gnumake
     autoconf
