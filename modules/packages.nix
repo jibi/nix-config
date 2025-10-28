@@ -9,6 +9,11 @@
     curl
     neovim
     zsh
+    htop
+    gdb
+    psmisc
+    rage
+    unzip
   ];
 
   users.users.jibi.packages = with pkgs; [
@@ -26,12 +31,9 @@
     luarocks
     networkmanagerapplet
     pass
-    psmisc
     pavucontrol
     pkgs.nodejs
-    rage
     redshift
-    unzip
     vlc
     xbindkeys
     xorg.xmodmap
@@ -44,7 +46,6 @@
     automake
     libtool
     cmake
-    gdb
     linuxHeaders
   ];
 
