@@ -13,18 +13,23 @@
         inherit system;
         config.allowUnfree = true;
       };
-      unstable = import nixpkgs-unstable {
+      pkgs-unstable = import nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
       };
     in {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
+
+        specialArgs = {
+          inherit pkgs-unstable;
+        };
+
         modules = [
           ./hardware-configuration.nix
           ./configuration.nix
 
-          (import ./modules/packages.nix { inherit pkgs unstable; })
+          ./modules/packages.nix
           ./modules/xserver.nix
           ./modules/fonts.nix
           ./modules/bluetooth.nix
@@ -33,7 +38,7 @@
 
           ./modules/yubikey.nix
 
-          (import ./modules/rust.nix { inherit pkgs unstable; })
+          ./modules/rust.nix
         ];
       };
     };

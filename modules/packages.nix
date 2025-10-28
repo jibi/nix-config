@@ -1,4 +1,4 @@
-{ pkgs, unstable, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
@@ -47,7 +47,7 @@
     libtool
     cmake
     linuxHeaders
-  ]) ++ (with unstable; [
+  ]) ++ (with pkgs-unstable; [
     gemini-cli
   ]);
 
