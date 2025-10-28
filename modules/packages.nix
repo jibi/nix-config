@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, unstable, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
@@ -16,7 +16,7 @@
     unzip
   ];
 
-  users.users.jibi.packages = with pkgs; [
+  users.users.jibi.packages = (with pkgs; [
     adwaita-icon-theme
     alacritty
     discord
@@ -47,7 +47,9 @@
     libtool
     cmake
     linuxHeaders
-  ];
+  ]) ++ (with unstable; [
+    gemini-cli
+  ]);
 
   programs.zsh = {
     enable = true;

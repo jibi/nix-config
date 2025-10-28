@@ -24,7 +24,7 @@
           ./hardware-configuration.nix
           ./configuration.nix
 
-          ./modules/packages.nix
+          (import ./modules/packages.nix { inherit pkgs unstable; })
           ./modules/xserver.nix
           ./modules/fonts.nix
           ./modules/bluetooth.nix
