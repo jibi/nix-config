@@ -1,3 +1,5 @@
+{ pkgs, ...}:
+
 {
   services = {
     xserver = {
@@ -9,7 +11,6 @@
       };
 
       displayManager = {
-        gdm.enable = true;
         sessionCommands = ''
           xrdb ~/.Xresources
           xmodmap ~/.Xmodmap
@@ -17,7 +18,7 @@
 
           nm-applet &
           hsetroot &
-        '';
+          '';
       };
 
       windowManager.awesome.enable = true;
@@ -31,14 +32,35 @@
     };
 
 
-    displayManager.autoLogin = {
-      enable = true;
-      user = "jibi";
+    displayManager = {
+      gdm.enable = true;
+
+      autoLogin = {
+        enable = true;
+        user = "jibi";
+      };
     };
   };
 
 
-  # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
+# Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
+
+  services.logind = {
+    lidSwitch = "suspend";
+    lidSwitchDocked = "ignore";
+    lidSwitchExternalPower = "suspend";
+  };
+
+  systemd.services.lock-before-sleep = {
+    description = "Lock the screen before sleep";
+    before = [ "sleep.target" ];
+    wantedBy = [ "sleep.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.xsecurelock}/bin/xsecurelock";
+      Environment = "DISPLAY=:0";
+    };
+  };
 }
