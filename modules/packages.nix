@@ -19,19 +19,26 @@
   users.users.jibi.packages = (with pkgs; [
     adwaita-icon-theme
     alacritty
+    autoconf
+    automake
+    cmake
     discord
     eog
     evince
     firefox
     gedit
     git
+    gnumake
     google-chrome
     hsetroot
-    lua5_1
-    luarocks
+    libreoffice
+    libtool
+    linuxHeaders
+    llvmPackages.clang
     networkmanagerapplet
     pass
     pavucontrol
+    pkg-config
     pkgs.nodejs
     redshift
     vlc
@@ -39,16 +46,9 @@
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
-    libreoffice
-
-    gnumake
-    autoconf
-    automake
-    libtool
-    cmake
-    linuxHeaders
   ]) ++ (with pkgs-unstable; [
     gemini-cli
+    rustup
   ]);
 
   programs.zsh = {
