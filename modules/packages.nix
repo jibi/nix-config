@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, ... }:
+{ pkgs, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
@@ -16,7 +16,7 @@
     unzip
   ];
 
-  users.users.jibi.packages = (with pkgs; [
+  users.users.jibi.packages = with pkgs; [
     adwaita-icon-theme
     alacritty
     autoconf
@@ -46,10 +46,9 @@
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
-  ]) ++ (with pkgs-unstable; [
     gemini-cli
     rustup
-  ]);
+  ];
 
   programs.zsh = {
     enable = true;
