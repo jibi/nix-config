@@ -3,6 +3,7 @@
 {
   environment.systemPackages = with pkgs; [
     acpi
+    bash
     brightnessctl
     curl
     gdb
@@ -23,6 +24,7 @@
     discord
     eog
     evince
+    ffmpeg
     firefox
     gedit
     gemini-cli
@@ -30,16 +32,19 @@
     gnumake
     google-chrome
     hsetroot
+    jujutsu
     libreoffice
     libtool
     linuxHeaders
     llvmPackages.clang
+    nmap
     networkmanagerapplet
     pass
     pavucontrol
     pkg-config
     pkgs.nodejs
     redshift
+    ruby
     rustup
     vlc
     xbindkeys
