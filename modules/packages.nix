@@ -7,13 +7,13 @@
     acpi
     brightnessctl
     curl
-    neovim
-    zsh
-    htop
     gdb
+    htop
+    neovim
     psmisc
     rage
     unzip
+    zsh
   ];
 
   users.users.jibi.packages = with pkgs; [
@@ -27,6 +27,7 @@
     evince
     firefox
     gedit
+    gemini-cli
     git
     gnumake
     google-chrome
@@ -41,13 +42,12 @@
     pkg-config
     pkgs.nodejs
     redshift
+    rustup
     vlc
     xbindkeys
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
-    gemini-cli
-    rustup
   ];
 
   programs.zsh = {

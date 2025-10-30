@@ -7,4 +7,5 @@
     extraGroups = [ "video" "networkmanager" "wheel" ];
     shell = pkgs.zsh;
   };
+
 }

@@ -1,4 +1,7 @@
+{ pkgs, ... }:
+
 {
+# bluetooth
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -15,4 +18,14 @@
   };
 
   services.blueman.enable = true;
+
+# yubikey
+  hardware.gpgSmartcards.enable = true;
+  services.pcscd.enable = true;
+
+  programs.gnupg.agent = {
+    enable = true;
+    enableSSHSupport = true;
+    pinentryPackage = pkgs.pinentry-curses;
+  };
 }
