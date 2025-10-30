@@ -25,7 +25,7 @@
     };
 
     libinput = {
-      enable = true;
+      #enable = true;
       touchpad = {
         tapping = false;
       };
@@ -42,7 +42,6 @@
     };
   };
 
-
 # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
@@ -52,7 +51,7 @@
     HandleLidSwitchDocked = "ignore";
     HandleLidSwitchExternalPower  = "suspend";
   };
-  
+
   programs.xss-lock.enable = true;
   programs.xss-lock.lockerCommand = "${pkgs.xsecurelock}/bin/xsecurelock";
 
@@ -60,15 +59,13 @@
     enableDefaultPackages = true;
 
     packages = with pkgs; [
-      dejavu_fonts          # DejaVu Sans / Serif / Mono
-      liberation_ttf        # Liberation family (metric-compatible with Arial, etc.)
-      noto-fonts            # Unicode coverage
-      noto-fonts-cjk-sans   # Chinese, Japanese, Korean
-      noto-fonts-color-emoji # Emoji support
-      fira-code             # Great monospace programming font
-      font-awesome          # Icons for some applications
-
-      corefonts  # Microsoft TrueType Core Fonts
+      dejavu_fonts           # DejaVu Sans / Serif / Mono
+        liberation_ttf         # Liberation family (metric-compatible with Arial, etc.)
+        noto-fonts             # Unicode coverage
+        noto-fonts-cjk-sans    # Chinese, Japanese, Korean
+        noto-fonts-color-emoji # Emoji support
+        font-awesome           # Icons for some applications
+        corefonts              # Microsoft TrueType Core Fonts
     ];
 
     fontconfig = {
