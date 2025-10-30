@@ -2,17 +2,24 @@
 
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
   nixpkgs.config.allowUnfree = true;
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot = {
+    loader = {
+      systemd-boot = {
+        enable = true;
+        consoleMode = "2";
+      };
+      efi.canTouchEfiVariables = true;
+    };
 
-  boot.loader.systemd-boot.consoleMode = "2";
+    kernelPackages = pkgs.linuxPackages_latest;
+  };
 
-  networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
+  networking = {
+    hostName = "nixos-xps";
+    networkmanager.enable = true;
+  };
 
   time.timeZone = "Europe/Rome";
   i18n.defaultLocale = "en_US.UTF-8";
