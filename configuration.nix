@@ -3,12 +3,13 @@
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  nixpkgs.config.allowUnfree = true;
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  boot.loader.systemd-boot.consoleMode = "2";  # lowers EFI framebuffer resolution
-  #console.font = "ter-v32n";                   # large console font
+  boot.loader.systemd-boot.consoleMode = "2";
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
