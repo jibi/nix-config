@@ -47,22 +47,14 @@
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
 
-  services.logind = {
-    lidSwitch = "suspend";
-    lidSwitchDocked = "ignore";
-    lidSwitchExternalPower = "suspend";
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchDocked = "ignore";
+    HandleLidSwitchExternalPower  = "suspend";
   };
-
-  systemd.services.lock-before-sleep = {
-    description = "Lock the screen before sleep";
-    before = [ "sleep.target" ];
-    wantedBy = [ "sleep.target" ];
-    serviceConfig = {
-      Type = "simple";
-      ExecStart = "${pkgs.xsecurelock}/bin/xsecurelock";
-      Environment = "DISPLAY=:0";
-    };
-  };
+  
+  programs.xss-lock.enable = true;
+  programs.xss-lock.lockerCommand = "${pkgs.xsecurelock}/bin/xsecurelock";
 
   fonts = {
     enableDefaultPackages = true;
