@@ -11,7 +11,7 @@
       liberation_ttf        # Liberation family (metric-compatible with Arial, etc.)
       noto-fonts            # Unicode coverage
       noto-fonts-cjk-sans   # Chinese, Japanese, Korean
-      noto-fonts-emoji      # Emoji support
+      noto-fonts-color-emoji # Emoji support
       fira-code             # Great monospace programming font
       font-awesome          # Icons for some applications
 
