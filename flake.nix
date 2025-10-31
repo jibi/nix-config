@@ -12,7 +12,7 @@
         inherit system;
       };
     in {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.nixos-xps = nixpkgs.lib.nixosSystem {
         inherit system;
 
         modules = [
