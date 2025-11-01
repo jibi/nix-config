@@ -5,24 +5,22 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
-  outputs = { self, nixpkgs, ... }@inputs:
-    let
+  outputs = { self, nixpkgs, ... }: {
+    nixosConfigurations.nixos-xps = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-      };
-    in {
-      nixosConfigurations.nixos-xps = nixpkgs.lib.nixosSystem {
-        inherit system;
 
-        modules = [
-          ./hardware-configuration.nix
-          ./configuration.nix
-          ./modules/hardware.nix
-          ./modules/xserver.nix
-          ./modules/packages.nix
-          ./modules/users.nix
-        ];
-      };
+      modules = [
+        ./hardware-configuration.nix
+        ./configuration.nix
+
+        ./modules/hardware.nix
+        ./modules/xserver.nix
+        ./modules/packages.nix
+        ./modules/users.nix
+
+        ({ ... }: { specialisation.cuda.configuration = import ./modules/cuda.nix; })
+      ];
     };
+  };
 }
+
