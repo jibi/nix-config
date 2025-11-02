@@ -18,34 +18,43 @@
   users.users.jibi.packages = with pkgs; [
     adwaita-icon-theme
     alacritty
+    audacity
     autoconf
     automake
     cmake
+    diceware
     discord
+    dnsutils
     eog
     evince
     ffmpeg
+    file
     firefox
     gedit
     gemini-cli
+    gimp
     git
     gnumake
     google-chrome
+    gparted
     hsetroot
     jujutsu
     libreoffice
     libtool
     linuxHeaders
     llvmPackages.clang
-    nmap
     networkmanagerapplet
+    nmap
     pass
     pavucontrol
+    pciutils
     pkg-config
     pkgs.nodejs
+    pulseaudio
     redshift
     ruby
     rustup
+    tcpdump
     vlc
     xbindkeys
     xorg.xmodmap
