@@ -43,6 +43,8 @@
     pulse.enable = true;
   };
 
+  services.fwupd.enable = true;
+
   system.stateVersion = "25.05";
 
   networking.firewall.allowedTCPPorts = [ 3000 5173 ];
