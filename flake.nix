@@ -13,9 +13,13 @@
         ./hardware-configuration.nix
         ./configuration.nix
 
-        ./modules/hardware.nix
+        ./modules/bluetooth.nix
+        ./modules/yubikey.nix
+
         ./modules/xserver.nix
+        ./modules/fonts.nix
         ./modules/packages.nix
+
         ./modules/users.nix
 
         ({ ... }: { specialisation.cuda.configuration = import ./modules/cuda.nix; })
