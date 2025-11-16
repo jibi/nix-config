@@ -2,12 +2,22 @@
 
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Perform garbage collection weekly to maintain low disk usage
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 1w";
+  };
+
   boot = {
     loader = {
       systemd-boot = {
         enable = true;
         consoleMode = "2";
+        configurationLimit = 2;
       };
+
       efi.canTouchEfiVariables = true;
     };
 
