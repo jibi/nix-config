@@ -23,6 +23,7 @@
     audacity
     autoconf
     automake
+    btrfs-progs
     cmake
     cpufrequtils
     diceware
