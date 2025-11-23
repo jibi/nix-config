@@ -24,6 +24,7 @@
     autoconf
     automake
     cmake
+    cpufrequtils
     diceware
     discord
     dnsutils
@@ -40,11 +41,13 @@
     google-chrome
     gparted
     hsetroot
+    jq
     jujutsu
     libreoffice
     libtool
     linuxHeaders
     llvmPackages.clang
+    marktext
     networkmanagerapplet
     nmap
     pass
