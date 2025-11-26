@@ -29,6 +29,7 @@
     diceware
     discord
     dnsutils
+    difftastic
     eog
     evince
     ffmpeg
@@ -49,6 +50,7 @@
     linuxHeaders
     llvmPackages.clang
     marktext
+    nautilus
     networkmanagerapplet
     nmap
     pass
@@ -57,6 +59,7 @@
     pkg-config
     pkgs.nodejs
     pulseaudio
+    qpdf
     redshift
     ruby
     rustup
