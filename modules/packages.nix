@@ -20,6 +20,7 @@
   users.users.jibi.packages = with pkgs; [
     adwaita-icon-theme
     alacritty
+    appimage-run
     audacity
     autoconf
     automake
