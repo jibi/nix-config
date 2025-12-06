@@ -64,6 +64,7 @@
     redshift
     ruby
     rustup
+    scrot
     tcpdump
     vlc
     xbindkeys
