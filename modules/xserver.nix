@@ -53,4 +53,8 @@
 
   programs.xss-lock.enable = true;
   programs.xss-lock.lockerCommand = "${pkgs.xsecurelock}/bin/xsecurelock";
+
+  environment.variables = {
+    MOZ_USE_XINPUT2 = "1";
+  };
 }
