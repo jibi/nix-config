@@ -26,11 +26,12 @@
     automake
     btrfs-progs
     cmake
+    codex
     cpufrequtils
     diceware
+    difftastic
     discord
     dnsutils
-    difftastic
     eog
     evince
     ffmpeg
