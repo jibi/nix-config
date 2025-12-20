@@ -32,6 +32,7 @@
     difftastic
     discord
     dnsutils
+    docker-compose
     eog
     evince
     ffmpeg
@@ -68,6 +69,8 @@
     scrot
     tcpdump
     vlc
+    websocat
+    wireshark
     xbindkeys
     xorg.xmodmap
     xorg.xrandr
