@@ -75,6 +75,12 @@
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
+
+    qmk
+    python3
+    gcc-arm-embedded
+    #dfu-util
+    #picotool
   ];
 
   programs.zsh = {
