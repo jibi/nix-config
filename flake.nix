@@ -26,6 +26,11 @@
 
         #{
         #  nixpkgs.overlays = [
+        #    (import ./overlays/dfu-programmer.nix)
+        #  ];
+        #}
+        #{
+        #  nixpkgs.overlays = [
         #    (import ./overlays/codex.nix)
         #  ];
         #}
