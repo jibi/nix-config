@@ -39,7 +39,7 @@
     file
     firefox
     gedit
-    gemini-cli
+    #gemini-cli
     gimp
     git
     gnumake
