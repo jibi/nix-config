@@ -56,5 +56,6 @@
 
   environment.variables = {
     MOZ_USE_XINPUT2 = "1";
+    GTK_SOUND_THEME = "none";
   };
 }
