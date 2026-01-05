@@ -4,6 +4,7 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
+    cowsay
     acpi
     bash
     brightnessctl
@@ -79,8 +80,6 @@
     qmk
     python3
     gcc-arm-embedded
-    #dfu-util
-    #picotool
   ];
 
   programs.zsh = {
