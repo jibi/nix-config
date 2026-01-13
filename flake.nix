@@ -23,17 +23,6 @@
         ./modules/users.nix
 
         ({ ... }: { specialisation.cuda.configuration = import ./modules/cuda.nix; })
-
-        #{
-        #  nixpkgs.overlays = [
-        #    (import ./overlays/dfu-programmer.nix)
-        #  ];
-        #}
-        #{
-        #  nixpkgs.overlays = [
-        #    (import ./overlays/codex.nix)
-        #  ];
-        #}
       ];
     };
   };
