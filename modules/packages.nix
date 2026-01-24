@@ -46,6 +46,7 @@
     google-chrome
     gparted
     hsetroot
+    imagemagick
     jq
     jujutsu
     libreoffice
@@ -67,6 +68,7 @@
     ruby
     rustup
     scrot
+    sqlite
     tcpdump
     vlc
     websocat
