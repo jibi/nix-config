@@ -16,6 +16,9 @@
     rage
     unzip
     zsh
+
+    libmtp
+    jmtpfs
   ];
 
   users.users.jibi.packages = with pkgs; [
@@ -70,6 +73,7 @@
     scrot
     sqlite
     tcpdump
+    thunar
     vlc
     websocat
     wireshark
@@ -81,6 +85,7 @@
     qmk
     python3
     gcc-arm-embedded
+
   ];
 
   programs.zsh = {
@@ -92,4 +97,7 @@
   programs.nix-ld.enable = true;
 
   virtualisation.docker.enable = true;
+
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;           
 }
