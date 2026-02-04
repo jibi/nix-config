@@ -17,8 +17,13 @@
     unzip
     zsh
 
+    wlr-randr
     libmtp
     jmtpfs
+
+    mangowc
+    waybar
+    rofi
   ];
 
   users.users.jibi.packages = with pkgs; [

@@ -33,11 +33,9 @@
 
     displayManager = {
       gdm.enable = true;
+      sessionPackages = [ pkgs.mangowc ];
 
-      autoLogin = {
-        enable = true;
-        user = "jibi";
-      };
+      autoLogin.enable = false;
     };
   };
 
