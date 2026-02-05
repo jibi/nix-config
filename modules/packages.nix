@@ -34,6 +34,8 @@
     autoconf
     automake
     btrfs-progs
+    bpftrace
+    bpftools
     cmake
     codex
     cpufrequtils
@@ -43,6 +45,7 @@
     dnsutils
     docker-compose
     eog
+    gcc
     evince
     ffmpeg
     file
@@ -86,6 +89,7 @@
     xorg.xmodmap
     xorg.xrandr
     xsecurelock
+    zola
 
     qmk
     python3
