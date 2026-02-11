@@ -50,6 +50,10 @@
 
   services.printing.enable = true;
 
+  services.printing.drivers = [
+    pkgs.samsung-unified-linux-driver
+  ];
+
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
