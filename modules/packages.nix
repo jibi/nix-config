@@ -86,8 +86,8 @@
     websocat
     wireshark
     xbindkeys
-    xorg.xmodmap
-    xorg.xrandr
+    xmodmap
+    xrandr
     xsecurelock
     zola
 
