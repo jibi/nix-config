@@ -4,26 +4,19 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    cowsay
     acpi
     bash
     brightnessctl
     curl
     gdb
     htop
+    jmtpfs
+    libmtp
     neovim
     psmisc
     rage
     unzip
     zsh
-
-    wlr-randr
-    libmtp
-    jmtpfs
-
-    mangowc
-    waybar
-    rofi
   ];
 
   users.users.jibi.packages = with pkgs; [
@@ -33,9 +26,9 @@
     audacity
     autoconf
     automake
-    btrfs-progs
-    bpftrace
     bpftools
+    bpftrace
+    btrfs-progs
     cmake
     codex
     cpufrequtils
@@ -45,11 +38,12 @@
     dnsutils
     docker-compose
     eog
-    gcc
     evince
     ffmpeg
     file
     firefox
+    gcc
+    gcc-arm-embedded
     gedit
     gimp
     git
@@ -74,6 +68,8 @@
     pkg-config
     pkgs.nodejs
     pulseaudio
+    python3
+    qmk
     qpdf
     redshift
     ruby
@@ -91,22 +87,50 @@
     xsecurelock
     zola
 
-    qmk
-    python3
-    gcc-arm-embedded
-
+    mangowc
+    rofi
+    waybar
+    wlr-randr
   ];
 
-  programs.zsh = {
-    enable = true;
-    enableBashCompletion = true;
-  };
+  programs = {
+    zsh = {
+      enable = true;
+      enableBashCompletion = true;
+    };
 
-  # Lolol
-  programs.nix-ld.enable = true;
+    gnupg.agent.enable = true;
+    # Lolol
+    nix-ld.enable = true;
+  };
 
   virtualisation.docker.enable = true;
 
-  services.udisks2.enable = true;
-  services.gvfs.enable = true;           
+  services = {
+    printing = {
+      enable = true;
+      drivers = [
+        pkgs.samsung-unified-linux-driver
+      ];
+    };
+
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+
+    fwupd.enable = true;
+
+    udisks2.enable = true;
+    gvfs.enable = true;
+
+    pcscd.enable = true;
+
+    blueman.enable = true;
+
+  };
+
+  security.rtkit.enable = true;
 }

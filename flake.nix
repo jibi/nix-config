@@ -1,5 +1,5 @@
 {
-  description = "Jibi's NixOS flake";
+  description = "jibi's NixOS flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -11,10 +11,12 @@
 
       modules = [
         ./hardware-configuration.nix
-        ./configuration.nix
 
-        ./modules/bluetooth.nix
-        ./modules/yubikey.nix
+        ./modules/system.nix
+        ./modules/boot.nix
+        ./modules/hardware.nix
+        ./modules/locale.nix
+        ./modules/networking.nix
 
         ./modules/xserver.nix
         ./modules/fonts.nix

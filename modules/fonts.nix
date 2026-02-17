@@ -5,7 +5,7 @@
     enableDefaultPackages = true;
 
     packages = with pkgs; [
-      dejavu_fonts           # DejaVu Sans / Serif / Mono
+      dejavu_fonts             # DejaVu Sans / Serif / Mono
         liberation_ttf         # Liberation family (metric-compatible with Arial, etc.)
         noto-fonts             # Unicode coverage
         noto-fonts-cjk-sans    # Chinese, Japanese, Korean
