@@ -58,6 +58,7 @@
     libtool
     linuxHeaders
     llvmPackages.clang
+    marker
     nautilus
     networkmanagerapplet
     nmap
