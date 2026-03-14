@@ -8,6 +8,7 @@
     bash
     brightnessctl
     curl
+    dnsmasq
     gdb
     htop
     jmtpfs
@@ -21,6 +22,7 @@
 
   users.users.jibi.packages = with pkgs; [
     adwaita-icon-theme
+    aerc
     alacritty
     appimage-run
     audacity
@@ -29,6 +31,7 @@
     bpftools
     bpftrace
     btrfs-progs
+    ccache
     cmake
     codex
     cpufrequtils
@@ -46,7 +49,7 @@
     gcc-arm-embedded
     gedit
     gimp
-    git
+    gitFull
     gnumake
     google-chrome
     gparted
@@ -102,9 +105,17 @@
     gnupg.agent.enable = true;
     # Lolol
     nix-ld.enable = true;
+
+    virt-manager.enable = true;
   };
 
-  virtualisation.docker.enable = true;
+  virtualisation = {
+    docker.enable = true;
+    libvirtd = {
+      enable = true;
+      qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
+    };
+  };
 
   services = {
     printing = {
@@ -127,9 +138,7 @@
     gvfs.enable = true;
 
     pcscd.enable = true;
-
     blueman.enable = true;
-
   };
 
   security.rtkit.enable = true;
