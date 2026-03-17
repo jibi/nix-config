@@ -19,6 +19,9 @@
       options snd_hda_intel power_save=0 power_save_controller=N
     '';
 
-    supportedFilesystems = [ "vfat" ];
+    supportedFilesystems = [
+      "vfat"
+      "fuse.sshfs"
+    ];
   };
 }

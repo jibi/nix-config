@@ -1,4 +1,4 @@
-{ pkgs, ...}:
+{ pkgs, ... }:
 
 {
   services = {
@@ -18,7 +18,7 @@
 
           nm-applet &
           hsetroot &
-          '';
+        '';
       };
 
       windowManager.awesome.enable = true;
@@ -46,7 +46,7 @@
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend";
     HandleLidSwitchDocked = "ignore";
-    HandleLidSwitchExternalPower  = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
   };
 
   programs.xss-lock.enable = true;

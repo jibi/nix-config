@@ -26,16 +26,18 @@
     nvidiaBusId = "PCI:1:0:0";
   };
 
-  environment.sessionVariables = let
-    cuda = pkgs.cudatoolkit;
-    nvidia = config.hardware.nvidia.package;
-    fmtdev = pkgs.fmt.dev;
-  in {
-    LD_LIBRARY_PATH = "${cuda}/lib:${nvidia}/lib";
-    CUDA_PATH = "${cuda}";
-    EXTRA_LDFLAGS = "-L${nvidia}/lib";
-    EXTRA_CCFLAGS = "-I/usr/include";
-    CMAKE_PREFIX_PATH = "${fmtdev}";
-    PKG_CONFIG_PATH = "${fmtdev}/lib/pkgconfig";
-  };
+  environment.sessionVariables =
+    let
+      cuda = pkgs.cudatoolkit;
+      nvidia = config.hardware.nvidia.package;
+      fmtdev = pkgs.fmt.dev;
+    in
+    {
+      LD_LIBRARY_PATH = "${cuda}/lib:${nvidia}/lib";
+      CUDA_PATH = "${cuda}";
+      EXTRA_LDFLAGS = "-L${nvidia}/lib";
+      EXTRA_CCFLAGS = "-I/usr/include";
+      CMAKE_PREFIX_PATH = "${fmtdev}";
+      PKG_CONFIG_PATH = "${fmtdev}/lib/pkgconfig";
+    };
 }

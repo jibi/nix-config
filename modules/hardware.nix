@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  hardware = { 
+  hardware = {
     bluetooth = {
       enable = true;
       powerOnBoot = true;

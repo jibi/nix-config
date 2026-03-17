@@ -64,6 +64,7 @@
     marker
     nautilus
     networkmanagerapplet
+    nixfmt
     nmap
     pass
     pavucontrol
