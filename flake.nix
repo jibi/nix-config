@@ -23,12 +23,7 @@
           ./modules/packages.nix
           ./modules/users.nix
 
-          (
-            { ... }:
-            {
-              specialisation.cuda.configuration = import ./modules/cuda.nix;
-            }
-          )
+          ./modules/cuda.nix
         ];
       };
     };
