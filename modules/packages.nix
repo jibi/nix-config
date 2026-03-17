@@ -89,6 +89,7 @@
     xrandr
     xsecurelock
     zola
+    perl
 
     mangowc
     rofi
