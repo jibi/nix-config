@@ -17,12 +17,10 @@
           ./modules/system.nix
           ./modules/boot.nix
           ./modules/hardware.nix
-          ./modules/locale.nix
           ./modules/networking.nix
           ./modules/xserver.nix
           ./modules/packages.nix
           ./modules/users.nix
-
           ./modules/cuda.nix
         ];
       };
