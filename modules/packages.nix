@@ -33,7 +33,6 @@
     btrfs-progs
     ccache
     cmake
-    codex
     cpufrequtils
     diceware
     difftastic
@@ -90,7 +89,6 @@
     xrandr
     xsecurelock
     zola
-    perl
 
     mangowc
     rofi
@@ -107,7 +105,6 @@
     gnupg.agent.enable = true;
     # Lolol
     nix-ld.enable = true;
-
     virt-manager.enable = true;
   };
 
