@@ -19,11 +19,8 @@
           ./modules/hardware.nix
           ./modules/locale.nix
           ./modules/networking.nix
-
           ./modules/xserver.nix
-          ./modules/fonts.nix
           ./modules/packages.nix
-
           ./modules/users.nix
 
           (
