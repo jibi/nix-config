@@ -39,6 +39,21 @@
         "type": "github"
       }
     },
+    "nix-secrets": {
+      "locked": {
+        "lastModified": 1774008301,
+        "narHash": "sha256-d4lWaOj8alXP/k2pzyRJ7oDFFfGodi62K66SyjgpXcc=",
+        "ref": "refs/heads/master",
+        "rev": "55aa680efc2b1697e6b11f88230a814c96b22091",
+        "revCount": 5,
+        "type": "git",
+        "url": "ssh://git@github-nix-secrets/jibi/nix-secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github-nix-secrets/jibi/nix-secrets"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1773734432,
@@ -58,6 +73,7 @@
     "root": {
       "inputs": {
         "claude-code": "claude-code",
+        "nix-secrets": "nix-secrets",
         "nixpkgs": "nixpkgs"
       }
     },
