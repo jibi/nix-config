@@ -1,11 +1,13 @@
-{ pkgs, ... }:
+{ pkgs, claude-code, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [ claude-code.overlays.default ];
 
   environment.systemPackages = with pkgs; [
     acpi
     bash
+    pkgs.claude-code
     brightnessctl
     curl
     dnsmasq
