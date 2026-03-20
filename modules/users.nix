@@ -3,7 +3,7 @@
 {
   users.users.jibi = {
     isNormalUser = true;
-    description = "Gilberto Bertin";
+    description = "Jibi";
     extraGroups = [
       "video"
       "networkmanager"
