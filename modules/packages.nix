@@ -1,24 +1,33 @@
 { pkgs, claude-code, ... }:
 
 {
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.overlays = [ claude-code.overlays.default ];
+  nixpkgs = {
+    config.allowUnfree = true;
+    overlays = [ claude-code.overlays.default ];
+  };
 
   environment.systemPackages = with pkgs; [
     acpi
     bash
-    pkgs.claude-code
+    bpftools
+    bpftrace
     brightnessctl
+    cpufrequtils
     curl
     dnsmasq
+    file
     gdb
     htop
     jmtpfs
+    jq
     libmtp
     neovim
+    nmap
+    pciutils
     psmisc
-    rage
+    tcpdump
     unzip
+    wireshark
     zsh
   ];
 
@@ -30,12 +39,10 @@
     audacity
     autoconf
     automake
-    bpftools
-    bpftrace
     btrfs-progs
     ccache
+    pkgs.claude-code
     cmake
-    cpufrequtils
     diceware
     difftastic
     discord
@@ -44,7 +51,6 @@
     eog
     evince
     ffmpeg
-    file
     firefox
     gcc
     gcc-arm-embedded
@@ -56,46 +62,40 @@
     gparted
     hsetroot
     imagemagick
-    jq
     jujutsu
     libreoffice
     libtool
     linuxHeaders
     llvmPackages.clang
+    mangowc
     marker
     nautilus
     networkmanagerapplet
     nixfmt
-    nmap
+    nodejs
     pass
     pavucontrol
-    pciutils
     pkg-config
-    pkgs.nodejs
     pulseaudio
     python3
     qmk
     qpdf
     redshift
+    rofi
     ruby
     rustup
     scrot
     sqlite
-    tcpdump
     thunar
     vlc
+    waybar
     websocat
-    wireshark
+    wlr-randr
     xbindkeys
     xmodmap
     xrandr
     xsecurelock
     zola
-
-    mangowc
-    rofi
-    waybar
-    wlr-randr
   ];
 
   programs = {
@@ -121,8 +121,8 @@
   services = {
     printing = {
       enable = true;
-      drivers = [
-        pkgs.samsung-unified-linux-driver
+      drivers = with pkgs; [
+        samsung-unified-linux-driver
       ];
     };
 
