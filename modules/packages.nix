@@ -34,7 +34,6 @@
   users.users.jibi.packages = with pkgs; [
     adwaita-icon-theme
     aerc
-    alacritty
     appimage-run
     audacity
     autoconf

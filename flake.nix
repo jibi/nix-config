@@ -7,11 +7,15 @@
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-secrets.url = "git+ssh://git@github-nix-secrets/jibi/nix-secrets";
   };
 
   outputs =
-    { self, nixpkgs, claude-code, nix-secrets, ... }:
+    { self, nixpkgs, home-manager, claude-code, nix-secrets, ... }:
     {
       nixosConfigurations.nixos-xps = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -28,6 +32,9 @@
           ./modules/packages.nix
           ./modules/users.nix
           ./modules/cuda.nix
+
+          home-manager.nixosModules.home-manager
+          ./modules/home.nix
 
           nix-secrets.nixosModules.xps
 
