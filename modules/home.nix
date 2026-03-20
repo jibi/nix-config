@@ -7,6 +7,9 @@
   home-manager.users.jibi = {
     home.stateVersion = "25.05";
 
+    xdg.configFile."awesome/rc.lua".source = ../dotfiles/awesome/rc.lua;
+    xdg.configFile."awesome/awesome-jibi.lua".source = ../dotfiles/awesome/awesome-jibi.lua;
+
     programs.alacritty = {
       enable = true;
       settings = {
