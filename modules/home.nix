@@ -11,6 +11,7 @@
       ./home/alacritty.nix
       ./home/awesome
       ./home/git.nix
+      ./home/xconfig.nix
       ./home/zsh.nix
     ];
   };
