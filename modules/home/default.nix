@@ -8,11 +8,8 @@
     home.stateVersion = "25.05";
 
     imports = [
-      ./home/alacritty.nix
-      ./home/awesome
-      ./home/git.nix
-      ./home/xconfig.nix
-      ./home/zsh.nix
+      ./zsh.nix
+      ./git.nix
     ];
   };
 }
