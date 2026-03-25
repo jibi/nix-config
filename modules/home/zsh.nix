@@ -22,6 +22,9 @@
     '';
     initContent = ''
       setopt NO_HUP
+      function claude() {
+        command claude "$@"; printf '\e[>0u'
+      }
       function gs() {
         git commit -a --amend --no-edit
       }
