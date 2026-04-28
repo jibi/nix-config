@@ -46,6 +46,7 @@
     marp-cli
     nautilus
     networkmanagerapplet
+    nixos-anywhere
     nodejs
     pass
     pavucontrol
