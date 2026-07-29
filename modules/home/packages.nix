@@ -56,6 +56,7 @@ in
     networkmanagerapplet
     nixos-anywhere
     nodejs
+    llmAgentsPkgs.opencode
     pass
     pavucontrol
     pkg-config
