@@ -13,19 +13,6 @@ let
       ;
   };
 
-  commonModules =
-    map mylib.defaultModule [
-      "nix-secrets"
-      "bisca"
-      "checklist"
-    ]
-    ++ [
-      inputs.mango.nixosModules.mango
-
-      ../modules/system
-      ../modules/home
-    ];
-
   mkHost =
     {
       name,
@@ -34,7 +21,11 @@ let
     }:
     nixpkgsInput.lib.nixosSystem {
       inherit system specialArgs;
-      modules = commonModules ++ [ ./${name} ];
+      modules = [
+        ../modules/system
+        ../modules/home
+        ./${name}
+      ];
     };
 in
 {
