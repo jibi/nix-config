@@ -1,5 +1,9 @@
-{ mango, mylib, ... }:
-
+{
+  mango,
+  mylib,
+  nix-score,
+  ...
+}:
 {
   imports =
     map mylib.defaultModule [
@@ -9,6 +13,7 @@
     ]
     ++ [
       mango.nixosModules.mango
+      nix-score.nixosModules.playgroundHost
 
       ./nix.nix
       ./locale.nix

@@ -12,6 +12,7 @@
     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
     checklist.url = "path:/home/jibi/src/checklist";
     jetpack.url = "github:anduril/jetpack-nixos";
+    nix-score.url = "git+ssh://git@github.com/jibi/nix-score";
 
     nix-secrets.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";

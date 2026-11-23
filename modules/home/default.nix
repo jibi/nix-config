@@ -1,6 +1,7 @@
 {
   llm-agents,
   mango,
+  nix-score,
   mylib,
   nix-secrets,
   home-manager,
@@ -15,7 +16,10 @@
     useGlobalPkgs = true;
     useUserPackages = true;
 
-    sharedModules = [ nix-secrets.homeManagerModules.default ];
+    sharedModules = [
+      nix-secrets.homeManagerModules.default
+      nix-score.homeManagerModules.playgroundHost
+    ];
     extraSpecialArgs = {
       inherit
         llm-agents
