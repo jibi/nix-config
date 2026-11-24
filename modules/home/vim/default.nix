@@ -158,7 +158,7 @@ lib.mkIf osConfig.modules.desktop.enable {
 
             -- since mason is disabled, each server needs to be explicitly
             -- configured here so nvim-lspconfig picks it up without mason
-            { "neovim/nvim-lspconfig", opts = { servers = { lua_ls = {}, nil_ls = {} } } },
+            { "neovim/nvim-lspconfig", opts = { servers = { lua_ls = {}, nil_ls = {}, pylsp = {} } } },
 
             -- make sure nvim-treesitter is configured last,
             -- if you dont want to install all grammars you might
