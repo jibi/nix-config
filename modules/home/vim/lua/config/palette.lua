@@ -1,0 +1,16 @@
+return {
+  black = "#000000",
+  white = "#ffffff",
+  gutter_gray = "#080808",
+  cursorline_gray = "#121212",
+  line_number_gray = "#444444",
+  comment_gray = "#505050",
+  selection_gray = "#808080",
+  foreground_gray = "#c6c6c6",
+  light_gray = "#d0d0d0",
+  green = "#00d787",
+  red = "#d70000",
+  pink = "#ff005f",
+  light_blue = "#0087d7",
+  dark_blue = "#005fd7",
+}
