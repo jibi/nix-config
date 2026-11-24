@@ -200,5 +200,5 @@ lib.mkIf osConfig.modules.desktop.enable {
   };
 
   xdg.configFile."nvim/lua".source = ./lua;
-  xdg.configFile."nvim/colors/jibilol.vim".source = ./colors/jibilol.vim;
+  xdg.configFile."nvim/colors/blue.lua".source = ./colors/blue.lua;
 }
