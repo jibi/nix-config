@@ -77,7 +77,9 @@ lib.mkIf osConfig.modules.desktop.enable {
         # as its dev.path (see below).
         plugins = with pkgs.vimPlugins; [
           blink-cmp
-          bufferline-nvim
+          (bufferline-nvim.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [ ./bufferline-padding.patch ];
+          }))
           conform-nvim
           crates-nvim
           flash-nvim

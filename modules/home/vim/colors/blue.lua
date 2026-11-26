@@ -17,8 +17,6 @@ local highlights = {
 	Normal = { fg = palette.foreground_gray },
 	StatusLine = { fg = palette.dark_blue },
 	StatusLineNC = { fg = palette.dark_blue, bg = palette.black },
-	TabLine = { fg = palette.dark_blue, underline = true },
-	TabLineSel = { fg = palette.white, bg = palette.dark_blue, bold = true },
 	Visual = { bg = palette.selection_gray },
 	WildMenu = { fg = palette.white, bg = palette.black },
 	CursorLineNr = { fg = palette.light_gray, bg = palette.cursorline_gray },

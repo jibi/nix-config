@@ -1,0 +1,9 @@
+--- a/lua/bufferline/ui.lua
++++ b/lua/bufferline/ui.lua
+@@ -330,3 +330,5 @@
+   local close = get_close_icon(element.id, context)
+-  return not element.modified and close or modified
++  -- Omit padding for the empty modified marker.
++  if not element.modified then return close end
++  if symbol ~= "" then return modified end
+ end
