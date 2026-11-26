@@ -79,6 +79,7 @@ lib.mkIf osConfig.modules.desktop.enable {
           blink-cmp
           bufferline-nvim
           conform-nvim
+          crates-nvim
           flash-nvim
           friendly-snippets
           gitsigns-nvim
@@ -98,6 +99,7 @@ lib.mkIf osConfig.modules.desktop.enable {
           nvim-ts-autotag
           persistence-nvim
           plenary-nvim
+          rustaceanvim
           snacks-nvim
           todo-comments-nvim
           trouble-nvim
@@ -136,9 +138,8 @@ lib.mkIf osConfig.modules.desktop.enable {
             -- reuse files from pkgs.vimPlugins.*
             path = "${lazyPath}",
             patterns = { "." },
-            -- if a plugin isn't found in the linkFarm,
-            -- Lazy will fall back to downloading it directly
-            fallback = true,
+            -- Require plugin files to come from the Nix linkFarm.
+            fallback = false,
           },
           spec = {
             { "LazyVim/LazyVim", import = "lazyvim.plugins" },
