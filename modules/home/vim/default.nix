@@ -89,7 +89,6 @@ lib.mkIf osConfig.modules.desktop.enable {
           lualine-nvim
           mini-ai
           mini-icons
-          mini-pairs
           noice-nvim
           nui-nvim
           nvim-lint
