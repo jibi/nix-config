@@ -1,10 +1,9 @@
 inputs@{ nixpkgs, ... }:
 let
+  lib = nixpkgs.lib;
+
   myvars = import ./vars;
-  mylib = import ./lib {
-    inherit inputs;
-    lib = nixpkgs.lib;
-  };
+  mylib = import ./lib { inherit lib inputs; };
 
   hosts = import ./hosts { inherit inputs mylib myvars; };
   installers = import ./installers { inherit inputs mylib myvars; };
