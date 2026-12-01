@@ -10,20 +10,22 @@ let
 in
 {
   options = {
-    modules.duckstation = {
-      enable = lib.mkEnableOption "DuckStation";
-      package = lib.mkOption {
-        type = lib.types.package;
-        default = pkgs.duckstation.override {
-          inherit (config.modules.duckstation) qtScaleFactor;
+    modules = {
+      duckstation = {
+        enable = lib.mkEnableOption "DuckStation";
+        package = lib.mkOption {
+          type = lib.types.package;
+          default = pkgs.duckstation.override {
+            inherit (config.modules.duckstation) qtScaleFactor;
+          };
+        };
+        qtScaleFactor = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
         };
       };
-      qtScaleFactor = lib.mkOption {
-        type = lib.types.nullOr lib.types.str;
-        default = null;
-      };
+      virtualisation.enable = lib.mkEnableOption "virtualisation (docker, libvirtd)";
     };
-    modules.virtualisation.enable = lib.mkEnableOption "virtualisation (docker, libvirtd)";
   };
 
   config = {

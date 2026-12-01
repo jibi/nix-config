@@ -20,8 +20,10 @@
     openssh.authorizedKeys.keys = [ myvars.sshPubkey ];
   };
 
-  programs.zsh = {
-    enable = true;
-    enableGlobalCompInit = false;
+  programs = {
+    zsh = {
+      enable = true;
+      enableGlobalCompInit = false;
+    };
   };
 }

@@ -14,11 +14,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    services.fprintd = {
-      enable = true;
-      tod = lib.mkIf (cfg.todDriver != null) {
+    services = {
+      fprintd = {
         enable = true;
-        driver = cfg.todDriver;
+        tod = lib.mkIf (cfg.todDriver != null) {
+          enable = true;
+          driver = cfg.todDriver;
+        };
       };
     };
   };

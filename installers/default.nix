@@ -13,6 +13,6 @@ let
   ];
 in
 {
-  installer-iso = import ./generic.nix { inherit inputs commonModules myvars; };
-  jetson-installer-iso = import ./jetson.nix { inherit inputs commonModules myvars; };
+  installer-iso = import ./generic.nix { inherit commonModules inputs myvars; };
+  jetson-installer-iso = import ./jetson.nix { inherit commonModules inputs myvars; };
 }

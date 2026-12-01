@@ -1,8 +1,8 @@
 {
-  myvars,
   config,
   lib,
   pkgs,
+  myvars,
   ...
 }:
 
@@ -71,10 +71,12 @@ in
         };
       };
 
-      services.xserver.videoDrivers = [
-        "modesetting"
-        "nvidia"
-      ];
+      services = {
+        xserver.videoDrivers = [
+          "modesetting"
+          "nvidia"
+        ];
+      };
     })
 
     # Add the toolkit and environment below to a CUDA dev shell when needed.
@@ -115,9 +117,11 @@ in
     (lib.mkIf cfg.passthrough.enable {
       boot.kernelParams = [ "intel_iommu=on" ];
 
-      services.greetd.settings = lib.mkIf config.modules.desktop.enable {
-        initial_session.command = lib.mkForce "${integratedMango}";
-        default_session.command = lib.mkForce "${integratedMango}";
+      services = {
+        greetd.settings = lib.mkIf config.modules.desktop.enable {
+          initial_session.command = lib.mkForce "${integratedMango}";
+          default_session.command = lib.mkForce "${integratedMango}";
+        };
       };
 
       environment.systemPackages = [
@@ -195,12 +199,16 @@ in
         })
       ];
 
-      home-manager.users.${myvars.username}.programs.zsh.initContent = ''
-        _gpu_passthrough() {
-          _arguments '1:passthrough state:(on off)'
-        }
-        compdef _gpu_passthrough gpu-passthrough
-      '';
+      home-manager.users.${myvars.username} = {
+        programs = {
+          zsh.initContent = ''
+            _gpu_passthrough() {
+              _arguments '1:passthrough state:(on off)'
+            }
+            compdef _gpu_passthrough gpu-passthrough
+          '';
+        };
+      };
     })
   ];
 }

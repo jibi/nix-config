@@ -25,18 +25,18 @@
     };
   };
 
-  boot = {
-    kernelParams = [ "plymouth.ignore-serial-consoles" ];
-  };
+  boot.kernelParams = [ "plymouth.ignore-serial-consoles" ];
 
   networking = {
     hostName = "jetson";
     useDHCP = true;
   };
 
-  services.openssh = {
-    enable = true;
-    settings.PasswordAuthentication = false;
+  services = {
+    openssh = {
+      enable = true;
+      settings.PasswordAuthentication = false;
+    };
   };
 
   users.users.${myvars.username}.extraGroups = [ "video" ];

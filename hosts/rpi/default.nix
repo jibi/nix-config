@@ -1,10 +1,10 @@
 {
-  myvars,
+  self,
   config,
-  bisca,
   lib,
   pkgs,
-  self,
+  myvars,
+  bisca,
   ...
 }:
 

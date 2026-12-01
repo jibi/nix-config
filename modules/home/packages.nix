@@ -2,8 +2,8 @@
   config,
   lib,
   pkgs,
-  osConfig,
   llm-agents,
+  osConfig,
   ...
 }:
 
@@ -84,9 +84,11 @@ in
         };
       };
 
-      programs.calibre = {
-        enable = true;
-        plugins = [ crosspointPlugin ];
+      programs = {
+        calibre = {
+          enable = true;
+          plugins = [ crosspointPlugin ];
+        };
       };
 
       xdg.configFile."calibre/customize.py.json".text = builtins.toJSON {

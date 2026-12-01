@@ -13,12 +13,16 @@
     checklist.url = "path:/home/jibi/src/checklist";
     jetpack.url = "github:anduril/jetpack-nixos";
     nix-score.url = "git+ssh://git@github.com/jibi/nix-score";
+    treefmt-nix.url = "github:numtide/treefmt-nix";
+    pedantix.url = "github:swarsel/pedantix";
 
     nix-secrets.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     bisca.inputs.nixpkgs.follows = "nixpkgs";
     mango.inputs.nixpkgs.follows = "nixpkgs";
     disko.inputs.nixpkgs.follows = "nixpkgs";
+    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
+    pedantix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs: import ./outputs.nix inputs;

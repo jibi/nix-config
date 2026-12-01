@@ -1,0 +1,32 @@
+formatter = "nixfmt"
+
+overrides = [
+  { path = "**.caddy.virtualHosts.*", attrs.flatten = false },
+  { path = "config",   attrs.flatten = false },
+  { path = "options",  attrs.flatten = false },
+  { path = "**.services", attrs.flatten = false },
+  { path = "**.programs", attrs.flatten = false },
+]
+
+[args]
+sort = true
+first = [
+  "self",
+  "inputs",
+  "config",
+  "nixpkgs",
+  "lib",
+  "pkgs",
+  "mylib",
+  "myvars",
+]
+last = ["<defaulted>", "..."]
+
+[attrs]
+sort = false
+flatten = true
+merge = true
+
+[inherits]
+sort = true
+first = ["system", "nixpkgs"]

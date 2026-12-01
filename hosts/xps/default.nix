@@ -1,8 +1,8 @@
 {
   config,
   lib,
-  mylib,
   pkgs,
+  mylib,
   ...
 }:
 
@@ -19,11 +19,15 @@
     modules = {
       bootLoader.enable = true;
       xps.nvidia.enable = false;
-      desktop.enable = true;
-      desktop.display.scale = "2.5";
+      desktop = {
+        enable = true;
+        display.scale = "2.5";
+      };
       duckstation.qtScaleFactor = "1.25";
-      networking.wifi.backend = "nm";
-      networking.wireguard.enable = true;
+      networking = {
+        wifi.backend = "nm";
+        wireguard.enable = true;
+      };
       fingerprint = {
         enable = true;
         todDriver = pkgs.libfprint-2-tod1-goodix;
@@ -61,9 +65,7 @@
       '';
     };
 
-    networking = {
-      hostName = "xps";
-    };
+    networking.hostName = "xps";
 
     system.stateVersion = "26.11";
   };

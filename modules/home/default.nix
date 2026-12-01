@@ -1,11 +1,11 @@
 {
+  mylib,
+  myvars,
+  home-manager,
   llm-agents,
   mango,
   nix-score,
-  mylib,
   nix-secrets,
-  home-manager,
-  myvars,
   ...
 }:
 

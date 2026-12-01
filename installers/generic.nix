@@ -1,7 +1,7 @@
 {
   inputs,
-  commonModules,
   myvars,
+  commonModules,
 }:
 
 inputs.nixpkgs.lib.nixosSystem {

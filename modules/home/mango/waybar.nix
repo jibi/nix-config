@@ -23,18 +23,12 @@
     "clock"
   ];
 
-  "mango/workspaces" = {
-    hide-empty = true;
-  };
-  "mango/layout" = {
-    format = "[{}]";
-  };
+  "mango/workspaces".hide-empty = true;
+  "mango/layout".format = "[{}]";
   "mango/window" = {
     format = "{}";
     max-length = 64;
-    rewrite = {
-      " \\| " = "";
-    };
+    rewrite." \\| " = "";
   };
   "wlr/taskbar" = {
     format = "{icon}";
@@ -77,12 +71,10 @@
     format = "{icon} {volume}%";
     format-bluetooth = "{icon} {volume}%";
     format-muted = "";
-    format-icons = {
-      default = [
-        ""
-        ""
-      ];
-    };
+    format-icons.default = [
+      ""
+      ""
+    ];
     on-click = "pavucontrol";
     scroll-step = 1;
   };

@@ -1,9 +1,9 @@
 {
-  pkgs,
-  mango,
   lib,
-  osConfig,
+  pkgs,
   homeBin,
+  mango,
+  osConfig,
   ...
 }:
 
@@ -183,15 +183,17 @@ in
     };
 
     systemd.user = {
-      services.battery-watch = {
-        Unit.Description = "Notify on low battery, suspend on critical";
-        Service = {
-          Type = "oneshot";
-          Environment = [
-            "NOTIFY_SEND=${pkgs.libnotify}/bin/notify-send"
-            "SYSTEMCTL=${pkgs.systemd}/bin/systemctl"
-          ];
-          ExecStart = "${batteryWatchSCript}";
+      services = {
+        battery-watch = {
+          Unit.Description = "Notify on low battery, suspend on critical";
+          Service = {
+            Type = "oneshot";
+            Environment = [
+              "NOTIFY_SEND=${pkgs.libnotify}/bin/notify-send"
+              "SYSTEMCTL=${pkgs.systemd}/bin/systemctl"
+            ];
+            ExecStart = "${batteryWatchSCript}";
+          };
         };
       };
 

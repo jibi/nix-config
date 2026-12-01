@@ -1,7 +1,7 @@
 {
-  myvars,
   config,
   lib,
+  myvars,
   ...
 }:
 

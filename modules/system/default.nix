@@ -1,6 +1,6 @@
 {
-  mango,
   mylib,
+  mango,
   nix-score,
   ...
 }:

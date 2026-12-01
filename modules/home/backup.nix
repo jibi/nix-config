@@ -1,9 +1,9 @@
 {
   config,
-  pkgs,
   lib,
-  osConfig,
+  pkgs,
   homeBin,
+  osConfig,
   ...
 }:
 let
@@ -35,7 +35,9 @@ let
 in
 lib.mkIf osConfig.modules.desktop.enable {
   home.file."${homeBin}/do-backup".source = "${doBackup}/bin/do-backup";
-  programs.zsh.initContent = ''
-    compdef _storage_volumes do-backup
-  '';
+  programs = {
+    zsh.initContent = ''
+      compdef _storage_volumes do-backup
+    '';
+  };
 }

@@ -1,4 +1,4 @@
-{ lib, inputs }:
+{ inputs, lib }:
 
 let
   hex2 = n: lib.fixedWidthString 2 "0" (lib.toLower (lib.toHexString n));
