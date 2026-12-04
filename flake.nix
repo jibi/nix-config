@@ -2,7 +2,7 @@
   description = "jibi's nixos config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nix-secrets.url = "git+ssh://git@github.com/jibi/nix-secrets";
     home-manager.url = "github:nix-community/home-manager";
     bisca.url = "git+ssh://git@github.com/jibi/bisca";
