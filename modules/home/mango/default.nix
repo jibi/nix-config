@@ -12,7 +12,7 @@ let
   lock = "${homeBin}/lock";
 
   lockScript = pkgs.writeShellScript "lock" ''
-    exec ${pkgs.waylock}/bin/waylock -init-color 0x000000 -input-color 0x000000 -fail-color 0xFF0000
+    exec ${pkgs.hyprlock}/bin/hyprlock
   '';
 
   wlrRandr = "${pkgs.wlr-randr}/bin/wlr-randr";
@@ -56,7 +56,6 @@ in
   config = lib.mkIf osConfig.modules.desktop.enable {
     home = {
       packages = with pkgs; [
-        waylock
         libnotify
         grim
       ];
@@ -78,6 +77,23 @@ in
     };
 
     programs = {
+      hyprlock = {
+        enable = true;
+        settings = {
+          auth.fingerprint.enabled = osConfig.modules.fingerprint.enable;
+          background.color = "rgb(000000)";
+          input-field = {
+            size = "300, 50";
+            placeholder_text = "Password";
+            fail_text = "$PAMFAIL";
+          };
+          label = {
+            text = "$FPRINTPROMPT $FPRINTFAIL";
+            position = "0, -60";
+          };
+        };
+      };
+
       waybar = {
         enable = true;
         style = builtins.readFile ./waybar.css;

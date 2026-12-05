@@ -21,9 +21,5 @@ in
         driver = cfg.todDriver;
       };
     };
-
-    security.pam.services.waylock = lib.mkIf config.modules.desktop.enable {
-      rules.auth.unix.order = config.security.pam.services.waylock.rules.auth.fprintd.order - 1;
-    };
   };
 }

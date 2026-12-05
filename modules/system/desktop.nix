@@ -70,6 +70,7 @@
 
     security = {
       rtkit.enable = true;
+      pam.services.hyprlock.fprintAuth = false;
     };
 
     fonts = {
