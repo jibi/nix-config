@@ -58,7 +58,7 @@ return {
 			opts.sections = {
 				lualine_a = { "mode" },
 				lualine_b = {
-					{ "filename", separator = "" },
+					{ "filename", path = 1, shorting_target = 0, separator = "" },
 					{
 						function()
 							-- Let Lualine color the entire segment, including its padding.
