@@ -96,5 +96,10 @@
         };
       };
     };
+
+    xdg.portal.wlr.settings.screencast = {
+      chooser_type = "dmenu";
+      chooser_cmd = "${lib.getExe pkgs.rofi} -dmenu -p 'Share screen'";
+    };
   };
 }
