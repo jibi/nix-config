@@ -2,3 +2,4 @@ nix-secrets
 result
 tmp-keys
 tmp
+/.pre-commit-config.yaml

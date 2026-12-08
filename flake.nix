@@ -15,6 +15,7 @@
     nix-score.url = "git+ssh://git@github.com/jibi/nix-score";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     pedantix.url = "github:swarsel/pedantix";
+    git-hooks-nix.url = "github:cachix/git-hooks.nix";
 
     nix-secrets.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -23,6 +24,7 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     pedantix.inputs.nixpkgs.follows = "nixpkgs";
+    git-hooks-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs: import ./outputs.nix inputs;
