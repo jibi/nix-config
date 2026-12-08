@@ -1,6 +1,6 @@
 inputs@{ nixpkgs, ... }:
 let
-  lib = nixpkgs.lib;
+  inherit (nixpkgs) lib;
   pkgs = nixpkgs.legacyPackages.x86_64-linux;
 
   myvars = import ./vars;

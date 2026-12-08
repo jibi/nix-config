@@ -7,7 +7,7 @@
 }:
 
 let
-  wg = myvars.wg;
+  inherit (myvars) wg;
 
   iptables = "${pkgs.iptables}/bin/iptables";
 
@@ -29,7 +29,7 @@ in
       privateKeyFile = config.age.secrets.wg-private.path;
 
       peers = lib.mapAttrsToList (_: c: {
-        publicKey = c.publicKey;
+        inherit (c) publicKey;
         allowedIPs = [ "${c.ip}/32" ];
       }) wg.clients;
 

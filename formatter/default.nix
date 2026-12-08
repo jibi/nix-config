@@ -4,13 +4,21 @@ inputs.treefmt-nix.lib.mkWrapper pkgs {
   projectRootFile = "flake.nix";
 
   programs = {
+    statix.enable = true;
     pedantix = {
       enable = true;
       configFile = "${./pedantix.toml}";
-      excludes = [
-        "flake.nix"
-        "**/hardware-configuration.nix"
-      ];
+    };
+  };
+
+  settings = {
+    global.excludes = [
+      "flake.nix"
+      "**/hardware-configuration.nix"
+    ];
+    formatter = {
+      statix.priority = 1;
+      pedantix.priority = 2;
     };
   };
 }

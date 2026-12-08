@@ -9,7 +9,7 @@
 let
   cfg = config.modules.networking;
   backend = cfg.wifi.backend;
-  wg = myvars.wg;
+  inherit (myvars) wg;
 in
 {
   options = {
@@ -47,7 +47,7 @@ in
               wifi.ssid = net.ssid;
               wifi-security = {
                 key-mgmt = "wpa-psk";
-                psk = net.psk;
+                inherit (net) psk;
               };
               ipv4.method = "auto";
               ipv6.method = "auto";
@@ -83,7 +83,7 @@ in
 
       wireless = lib.mkIf (backend == "wpa_supplicant") {
         enable = true;
-        networks = lib.mapAttrs' (_: net: lib.nameValuePair net.ssid { psk = net.psk; }) wifiNetworks;
+        networks = lib.mapAttrs' (_: net: lib.nameValuePair net.ssid { inherit (net) psk; }) wifiNetworks;
       };
     };
   };

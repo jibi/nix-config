@@ -199,15 +199,13 @@ in
         })
       ];
 
-      home-manager.users.${myvars.username} = {
-        programs = {
-          zsh.initContent = ''
-            _gpu_passthrough() {
-              _arguments '1:passthrough state:(on off)'
-            }
-            compdef _gpu_passthrough gpu-passthrough
-          '';
-        };
+      home-manager.users.${myvars.username}.programs = {
+        zsh.initContent = ''
+          _gpu_passthrough() {
+            _arguments '1:passthrough state:(on off)'
+          }
+          compdef _gpu_passthrough gpu-passthrough
+        '';
       };
     })
   ];
