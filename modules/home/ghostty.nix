@@ -36,7 +36,7 @@ lib.mkIf osConfig.modules.desktop.enable {
 
         font-family = "DejaVuSansM Nerd Font Mono";
         font-style-bold = false;
-        font-size = 13;
+        font-size = 12;
         adjust-cell-width = -4;
 
         background-opacity = 0.6;
