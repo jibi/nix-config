@@ -60,6 +60,7 @@ in
         llmAgentsPkgs.opencode
         pass
         pavucontrol
+        picotool
         pulseaudio
         qpdf
         ruby
