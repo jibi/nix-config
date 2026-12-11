@@ -12,20 +12,7 @@ lib.mkIf config.modules.desktop.enable {
       HandleLidSwitchDocked = "ignore";
       HandleLidSwitchExternalPower = "suspend";
     };
-    udev = {
-      extraRules = ''
-        SUBSYSTEM=="usb", ATTRS{idVendor}=="05c6", ATTRS{idProduct}=="9008", MODE="0666"
-      '';
-      packages = [
-        (pkgs.writeTextFile {
-          name = "vial-udev-rules";
-          destination = "/etc/udev/rules.d/59-vial.rules";
-          text = ''
-            KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
-          '';
-        })
-      ];
-    };
+    udev.packages = [ pkgs.vial ];
   };
 
   hardware = {
