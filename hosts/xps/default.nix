@@ -55,7 +55,7 @@
     };
 
     boot = {
-      kernelPackages = pkgs.linuxPackages_latest;
+      kernelPackages = pkgs.linuxPackages;
       initrd.kernelModules = [ "i915" ];
       binfmt.emulatedSystems = [ "aarch64-linux" ];
 
