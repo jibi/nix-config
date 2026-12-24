@@ -8,7 +8,6 @@
   imports =
     map mylib.defaultModule [
       "bisca"
-      "checklist"
       "nix-secrets"
     ]
     ++ [

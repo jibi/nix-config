@@ -10,7 +10,6 @@
     mango.url = "github:mangowm/mango";
     disko.url = "github:nix-community/disko";
     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
-    checklist.url = "path:/home/jibi/src/checklist";
     jetpack.url = "github:anduril/jetpack-nixos";
     nix-score.url = "git+ssh://git@github.com/jibi/nix-score";
     treefmt-nix.url = "github:numtide/treefmt-nix";

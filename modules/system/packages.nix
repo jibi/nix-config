@@ -75,7 +75,6 @@ in
     };
 
     services = {
-      checklist.enable = isDesktop;
       usbmuxd.enable = isDesktop;
       fwupd.enable = isDesktop;
       pcscd.enable = true;
