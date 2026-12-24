@@ -23,7 +23,6 @@
         enable = true;
         display.scale = "2.5";
       };
-      duckstation.qtScaleFactor = "1.25";
       networking = {
         wifi.backend = "nm";
         wireguard.enable = true;

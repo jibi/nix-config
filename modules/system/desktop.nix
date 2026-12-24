@@ -20,8 +20,6 @@
   config = lib.mkIf config.modules.desktop.enable {
     nixScore.playground.enable = true;
 
-    modules.duckstation.enable = lib.mkDefault true;
-
     programs = {
       mango.enable = true;
       virt-manager.enable = true;
